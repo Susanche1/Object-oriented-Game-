@@ -23,6 +23,7 @@ class character {
 
   // Character display
   void display() {
+    fill(20,200,65);
     rectMode(CENTER);
     rect(width/2, Pos_C.y, 40, 40);
   }
@@ -31,21 +32,26 @@ class character {
 
   void move() {
 
-    if (jumping == true  && Pos_C.y > 260) {
+    if (jumping == true && Pos_C.y > 260) {
+    jump = jumpStrength;
+  } else {
+    jump = 0;
+  }
 
-      jump = jumpStrength;
-    } else {
-      jump = 0;
-     
-    }
+  acc = new PVector(0, gravity + jump);
 
-    acc = new PVector(0, gravity + jump);
-    //get new velocity from acceleration
-    Vel_C.add(acc);
-    Vel_C.limit(5);
-    //get new position from velocity
-    Pos_C.limit(280);
-       
-    Pos_C.add(Vel_C);
+  Vel_C.add(acc);
+  Vel_C.limit(5);
+
+  Pos_C.add(Vel_C);
+
+  // Keep character in its horizontal lane
+  Pos_C.x = width/2;
+
+  // Keeps character above the floor
+  if (Pos_C.y > 280) {
+    Pos_C.y = 280;
+    Vel_C.y = 0;
+  }
   }
 }
