@@ -1,4 +1,6 @@
 character Char;
+Car[] cars;
+PImage building;
 int timer;
 int counter;
 boolean alive = false;
@@ -7,7 +9,14 @@ boolean jumping = false;
 
 void setup() {
   size(400, 400);
+    cars= new Car[40];
+  
+  imageMode(CENTER);
   Char = new character(280);
+
+ for (int i=0; i < cars.length; i++){
+ cars[i] = new Car(); 
+}
 
   //bleble ble
 }
@@ -15,6 +24,12 @@ void setup() {
 
 void draw() {
   background(255);
+ for (int i=0; i < cars.length; i++){
+   cars[i].moveCar();
+  cars[i].drawCar();
+
+
+
 
   // Character
 
@@ -47,17 +62,16 @@ void draw() {
 }
 
 
-             // jumping action check
-             
-             
+// jumping action check
+}
+
 void keyPressed() {
   if (key == ' ') {
-     if (Char.Pos_C.y < 280 || Char.Pos_C.y > 150){
-    Char.jumping = true;
-     }else{
-     Char.jumping = false;
-     }
-    
+    if (Char.Pos_C.y < 280 || Char.Pos_C.y > 150) {
+      Char.jumping = true;
+    } else {
+      Char.jumping = false;
+    }
   }
 }
 void keyReleased() {

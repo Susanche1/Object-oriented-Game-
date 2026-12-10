@@ -31,7 +31,7 @@ class character {
 
   void move() {
 
-    if (jumping == true  && Pos_C.y > 270) {
+    if (jumping == true  && Pos_C.y > 260) {
 
       jump = jumpStrength;
     } else {
